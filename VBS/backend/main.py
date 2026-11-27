@@ -2,6 +2,7 @@ import pathlib
 import sqlite3
 from datetime import date
 from functools import wraps
+import json
 
 from flask import (
     Flask,
@@ -209,5 +210,106 @@ def logout():
 @login_required
 def mipage():
     return send_from_directory(f"{ROOT_DIR}/frontend/my", "mipage.html")
+
+
+###################################
+#      EXPERIMENTAL PARSER        #
+###################################
+# BLOCK ID 0 is reserved to WORKSPACE and it should NEVER be used as a block.
+codee = {
+    "project-info": 
+        {
+            "title": "Project Title",
+            "description": "Project Description",
+            "owner_id": 0,
+            "team_ids": [0,0,0,0],
+            "created_at": "creation date",
+            "last_updated": "last update date",
+            "status": "Project Status",
+            "category": "Project Category",
+            "language": "Programming Language"
+        },
+    "blocks": {
+        "block-1" : {
+            "block-type": "call",
+            "inputs" : {
+                "Value" : {
+                    "kind" : "string",
+                    "value" : ["hello-world"]
+                }
+            },
+            "next" : None
+            
+        }
+    
+    },
+    "definitions": {
+        "hello-world": {
+            "body" : {
+                "block-1" : {
+                    "block-type": "return",
+                    "inputs" : {
+                        "Value" : {
+                            "kind" : "string",
+                            "value" : ["Hello, World!"]
+                        }
+                    },
+                    "next" : None
+                }
+            }
+        }
+    }
+
+}
+
+def call_parser(block):
+    i = 0
+    for value in block["inputs"]["Value"]["value"]:
+        if i == 0:
+            function_name = value
+        else:
+            args = value
+    return f"{function_name}({args})"
+
+def return_parser(block):
+    number = len(block["inputs"]["Value"]["value"])
+    i = 0
+    values = ""
+    for value in block["inputs"]["Value"]["value"]:
+        if i != number -1: 
+            values += f"{value}, "
+        else:
+            values += f"{value}"
+        i += 1
+    return f"return {values}"
+
+key = {
+    "call": call_parser,
+    "return": return_parser
+}
+
+def parse_definitions(definitions):
+    parsed_definitions = ""
+
+    for def_name, def_content in definitions.items():
+        python_definition = f"def {def_name}():\n"
+        for block_id, block in def_content["body"].items():
+            try:
+                parsed_code = key.get(block["block-type"])(block)
+            except Exception as e:
+                return "Invalid Json: " + str(e)
+            python_definition += f"    {parsed_code}\n"
+        parsed_definitions += python_definition
+    return parsed_definitions
+
+def parse(code):
+
+    definitions = code.get("definitions", {})
+    parsed_definitions = parse_definitions(definitions)
+    return parsed_definitions ### TEST RETURN, THIS PARSER SHOULD SUM DEFINITIONS TO OTHER BLOCKS
+    
+parsed_coed = parse(codee)
+
+print(f"test: {parsed_coed}")
 
 app.run(debug=True)
