@@ -13,6 +13,7 @@ from flask import (
     send_from_directory,
     session,
     url_for,
+    jsonify
 )
 from werkzeug import security
 
@@ -217,6 +218,7 @@ def mipage():
 ###################################
 
 
+#FOR THE FRONTEND DEVS: FUNCTIONS SHOULD ALWAYS GO BEFORE OTHER BLOCKS IN project.json.
 
 
 
@@ -300,9 +302,9 @@ def parse_multiinputblock(block, code):
 
         else:
             other_block= code["blocks"][stuff]
-            parsed += parse_block(other_block, code)
-            
-    i += 1
+            parsed += parse_block(other_block, code)    
+        i += 1
+        
     return parsed
 
 
@@ -383,12 +385,15 @@ def parse_var(block, code):
         parsed_block = parse_block(other_block, code)
         var = f"{varname} = {parsed_block}\n"
         return var
+    
+#FOR THE FRONTEND DEVS: FUNCTIONS SHOULD ALWAYS GO BEFORE OTHER BLOCKS IN project.json.
 
-
-
-def general_parser():
-    with open(f"{ROOT_DIR}/backend/project.json", "r") as r:
-        code = json.load(r)
+@app.route("/api/python_parser", methods = ["POST"])
+def general_parser_python():
+    #with open(f"{ROOT_DIR}/backend/project.json", "r") as r:
+     #   code = json.load(r)
+    data = request.get_json()
+    code = data
     blocks = code["blocks"]
     parsed_code = ""
     scripts = code["scripts"]
@@ -408,13 +413,11 @@ def general_parser():
             parsed_code += temp
             visited.add(block_id)
             block_id = blocks[block_id]["next"]
-        return parsed_code
+    return  jsonify({"code" : parsed_code}, 200)
         
-    
-x = general_parser()
-with open(f"{ROOT_DIR}/backend/output.py", "w+") as f:
-    f.write(str(x))
-#FOR THE FRONTEND DEVS, FUNCTIONS SHOULD ALWAYS GO BEFORE OTHER BLOCKS IN project.json.
+ #FOR THE FRONTEND DEVS: FUNCTIONS SHOULD ALWAYS GO BEFORE OTHER BLOCKS IN project.json.
+   
+
 
 
 app.run(debug=True)
