@@ -336,32 +336,6 @@ def parse_definition_python(block, code):
 
 
 
-
-#This is the master key function, add conditions to add a new block
-def parse_dispacher_python(block, code):
-    blocktype = block["type"]
-    x = None
-    if blocktype == "call":
-        x = parse_call_python(block, code)
-
-    elif blocktype == "multiinputblock":
-        x = parse_multiinputblock_python(block, code)
-
-    elif blocktype == "definition":
-        x = parse_definition_python(block, code)
-
-    elif blocktype == "return":
-        x = parse_return_python(block, code)
-
-    elif blocktype == "sum":
-        x = parse_sum_python(block, code)
-
-    elif blocktype == "var":
-        x = parse_var_python(block, code)
-    
-    return x
-   
-    
 def parse_var_python(block, code):
     value = block["inputs"]["value"]
     varname = value[0]
@@ -386,6 +360,25 @@ def parse_var_python(block, code):
         var = f"{varname} = {parsed_block}\n"
         return var
     
+
+
+master_key = {
+    "call" : parse_call_python,
+    "multiinputblock" : parse_multiinputblock_python,
+    "definition" : parse_definition_python,
+    "return" : parse_return_python,
+    "sum" : parse_sum_python,
+    "var": parse_var_python
+}
+
+#This is the master key function, add conditions to add a new block
+def parse_dispacher_python(block, code):
+    blocktype = block["type"]
+    x = master_key[blocktype]
+    return x if x else "Unknown Block"
+   
+    
+
 #FOR THE FRONTEND DEVS: FUNCTIONS SHOULD ALWAYS GO BEFORE OTHER BLOCKS IN project.json.
 
 @app.route("/api/python_parser", methods = ["POST"])
