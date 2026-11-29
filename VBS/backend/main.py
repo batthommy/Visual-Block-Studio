@@ -215,101 +215,206 @@ def mipage():
 ###################################
 #      EXPERIMENTAL PARSER        #
 ###################################
-# BLOCK ID 0 is reserved to WORKSPACE and it should NEVER be used as a block.
-codee = {
-    "project-info": 
-        {
-            "title": "Project Title",
-            "description": "Project Description",
-            "owner_id": 0,
-            "team_ids": [0,0,0,0],
-            "created_at": "creation date",
-            "last_updated": "last update date",
-            "status": "Project Status",
-            "category": "Project Category",
-            "language": "Programming Language"
-        },
-    "blocks": {
-        "block-1" : {
-            "block-type": "call",
-            "inputs" : {
-                "Value" : {
-                    "kind" : "string",
-                    "value" : ["hello-world"]
-                }
-            },
-            "next" : None
+
+
+
+
+
+def find_block(block_id, blocks):
+    for block in blocks:
+        if block == block_id:
+            return blocks[block]
+        else:
+            found = find_block(block_id, blocks[block]["children"])
+            if found :
+                return found
+    return ""
+
+def parse_return(block, code):
+    values = block["inputs"]["value"]
+    parsed_args = ""
+    for value in values:
+        if "block" in value:
+            other_block = find_block(value, code["blocks"])
+            parsed_args += parse_block(other_block, code)
+        else:    
+            parsed_args += value
+    return f"return {parsed_args}"
+
+def parse_call(block, code):
+    func_name_raw = block["inputs"]["type"]
+    func_name = func_name_raw.split("?")[1]
+    args = block["inputs"]["value"]
+    parsed_call = ""
+    parsed_args = []
+    if args:
+        for arg in args:
+            if "block" in arg:
+                other_block = code["blocks"][arg]
+                parsed_block = parse_block(other_block, code)
+                parsed_args.append(parsed_block)
+            else:
+                parsed_args.append(arg)
+        parsed_call = f"{func_name}({", ".join(parsed_args)})"
+    else:
+        parsed_call = f"{func_name}()\n"
+    return parsed_call
+
+multiinput_block_master_key = {
+    "string" : "'{}'",
+    "var" : "{}",
+    "literal" : "{}",
+    "block" : {}
+}
+
+def parse_sum(block, code):
+    types = block["inputs"]["type"].split(":")
+    values = block["inputs"]["value"]
+    parsed_sum = ""
+    i = 0
+    for value in values:
+        
+        if "block" not in value:
+            template = multiinput_block_master_key.get(types[i])
+            value = template.format(value)
+            parsed_sum += f"{value} " if i == 0 else f"+ {value}"
+
+        else:
             
-        }
-    
-    },
-    "definitions": {
-        "hello-world": {
-            "body" : {
-                "block-1" : {
-                    "block-type": "return",
-                    "inputs" : {
-                        "Value" : {
-                            "kind" : "string",
-                            "value" : ["Hello, World!"]
-                        }
-                    },
-                    "next" : None
-                }
-            }
-        }
-    }
-
-}
-
-def call_parser(block):
-    i = 0
-    for value in block["inputs"]["Value"]["value"]:
-        if i == 0:
-            function_name = value
-        else:
-            args = value
-    return f"{function_name}({args})"
-
-def return_parser(block):
-    number = len(block["inputs"]["Value"]["value"])
-    i = 0
-    values = ""
-    for value in block["inputs"]["Value"]["value"]:
-        if i != number -1: 
-            values += f"{value}, "
-        else:
-            values += f"{value}"
+            other_block = find_block(value, code["blocks"])
+            parsed_block = parse_block(other_block, code)
+            parsed_sum += f"{parsed_block} " if i == 0 else f"+ {parsed_block}"
         i += 1
-    return f"return {values}"
+    return parsed_sum
 
-key = {
-    "call": call_parser,
-    "return": return_parser
-}
+def parse_multiinputblock(block, code):
+    types = block["inputs"]["type"].split(":")
+    values = block["inputs"]["value"]
+    i = 0
+    number = len(types)
+    parsed = ""
+    for stuff in values:
+        if "block" not in stuff:
+            template =f"{multiinput_block_master_key.get(types[i])}, " if i != number -1 else f"{multiinput_block_master_key.get(types[i])}"
+            parsed += template.format(stuff)
 
-def parse_definitions(definitions):
-    parsed_definitions = ""
+        else:
+            other_block= code["blocks"][stuff]
+            parsed += parse_block(other_block, code)
+            
+    i += 1
+    return parsed
 
-    for def_name, def_content in definitions.items():
-        python_definition = f"def {def_name}():\n"
-        for block_id, block in def_content["body"].items():
-            try:
-                parsed_code = key.get(block["block-type"])(block)
-            except Exception as e:
-                return "Invalid Json: " + str(e)
-            python_definition += f"    {parsed_code}\n"
-        parsed_definitions += python_definition
-    return parsed_definitions
 
-def parse(code):
+def parse_definition(block, code):
+    func_name = block["inputs"]["value"][0]
+    func_args = code["definitions"][func_name]["required_vars"]
+    parsed_func = ""
+    if func_args:     
+        parsed_func += f"def {func_name}({', '.join(func_args)}):\n"
 
-    definitions = code.get("definitions", {})
-    parsed_definitions = parse_definitions(definitions)
-    return parsed_definitions ### TEST RETURN, THIS PARSER SHOULD SUM DEFINITIONS TO OTHER BLOCKS
+    else:
+        parsed_func = f"def {func_name}():\n"
     
-parsed_coed = parse(codee)
+    children = block["children"]
+    if children:
+        visited = set()
+        block_id = next(iter(block["children"]))
+        while block_id:
+            if block_id in visited:
+                break
+            temp = parse_block(children[block_id], code)
+            parsed_func += f"    {temp}\n"
+            visited.add(block_id)
+            block_id = children[block_id]["next"]
+        return parsed_func
+    else:
+        parsed_func += "    pass\n"
+    return parsed_func
 
-print(f"test: {parsed_coed}")
+
+
+
+#This is the master key function, add conditions to add a new block
+def parse_block(block, code):
+    blocktype = block["type"]
+    x = None
+    if blocktype == "call":
+        x = parse_call(block, code)
+
+    elif blocktype == "multiinputblock":
+        x = parse_multiinputblock(block, code)
+
+    elif blocktype == "definition":
+        x = parse_definition(block, code)
+
+    elif blocktype == "return":
+        x = parse_return(block, code)
+
+    elif blocktype == "sum":
+        x = parse_sum(block, code)
+
+    elif blocktype == "var":
+        x = parse_var(block, code)
+    
+    return x
+   
+    
+def parse_var(block, code):
+    value = block["inputs"]["value"]
+    varname = value[0]
+    dtype = block["inputs"]["type"]
+    if dtype != "block":
+        i = 0
+        number = len(value)
+        parsed_var = f"{varname} = "
+        for stuff in value:
+            if i == 0:
+                i += 1
+            else:
+                if i != number -1:
+                    parsed_var += f"{stuff}, "
+                else:
+                    parsed_var += f"{stuff}"
+        return parsed_var
+    else:
+        block_id = value[1]
+        other_block = code["blocks"][block_id]
+        parsed_block = parse_block(other_block, code)
+        var = f"{varname} = {parsed_block}\n"
+        return var
+
+
+
+def general_parser():
+    with open(f"{ROOT_DIR}/backend/project.json", "r") as r:
+        code = json.load(r)
+    blocks = code["blocks"]
+    parsed_code = ""
+    scripts = code["scripts"]
+    definitions = code["definitions"]
+    for definition in definitions:
+        defblock = definitions[definition]["defblock"]
+        parsed_definition = parse_block(code["blocks"][defblock], code)
+        parsed_code += parsed_definition
+        
+    for script in scripts:
+        block_id = scripts[script]["first-block"]
+        visited = set()
+        while block_id:
+            if block_id in visited:
+                break
+            temp = parse_block(blocks[block_id], code)
+            parsed_code += temp
+            visited.add(block_id)
+            block_id = blocks[block_id]["next"]
+        return parsed_code
+        
+    
+x = general_parser()
+with open(f"{ROOT_DIR}/backend/output.json", "w+") as f:
+    f.write(str(x))
+#FOR THE FRONTEND DEVS, FUNCTIONS SHOULD ALWAYS GO BEFORE OTHER BLOCKS IN project.json.
+
 
 app.run(debug=True)
