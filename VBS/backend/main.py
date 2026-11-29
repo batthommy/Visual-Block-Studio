@@ -232,18 +232,18 @@ def find_block(block_id, blocks):
                 return found
     return ""
 
-def parse_return(block, code):
+def parse_return_python(block, code):
     values = block["inputs"]["value"]
     parsed_args = ""
     for value in values:
         if "block" in value:
             other_block = find_block(value, code["blocks"])
-            parsed_args += parse_block(other_block, code)
+            parsed_args += parse_dispacher_python(other_block, code)
         else:    
             parsed_args += value
     return f"return {parsed_args}"
 
-def parse_call(block, code):
+def parse_call_python(block, code):
     func_name_raw = block["inputs"]["type"]
     func_name = func_name_raw.split("?")[1]
     args = block["inputs"]["value"]
@@ -253,7 +253,7 @@ def parse_call(block, code):
         for arg in args:
             if "block" in arg:
                 other_block = code["blocks"][arg]
-                parsed_block = parse_block(other_block, code)
+                parsed_block = parse_dispacher_python(other_block, code)
                 parsed_args.append(parsed_block)
             else:
                 parsed_args.append(arg)
@@ -269,7 +269,7 @@ multiinput_block_master_key = {
     "block" : {}
 }
 
-def parse_sum(block, code):
+def parse_sum_python(block, code):
     types = block["inputs"]["type"].split(":")
     values = block["inputs"]["value"]
     parsed_sum = ""
@@ -284,12 +284,12 @@ def parse_sum(block, code):
         else:
             
             other_block = find_block(value, code["blocks"])
-            parsed_block = parse_block(other_block, code)
+            parsed_block = parse_dispacher_python(other_block, code)
             parsed_sum += f"{parsed_block} " if i == 0 else f"+ {parsed_block}"
         i += 1
     return parsed_sum
 
-def parse_multiinputblock(block, code):
+def parse_multiinputblock_python(block, code):
     types = block["inputs"]["type"].split(":")
     values = block["inputs"]["value"]
     i = 0
@@ -302,13 +302,13 @@ def parse_multiinputblock(block, code):
 
         else:
             other_block= code["blocks"][stuff]
-            parsed += parse_block(other_block, code)    
+            parsed += parse_dispacher_python(other_block, code)    
         i += 1
-        
+
     return parsed
 
 
-def parse_definition(block, code):
+def parse_definition_python(block, code):
     func_name = block["inputs"]["value"][0]
     func_args = code["definitions"][func_name]["required_vars"]
     parsed_func = ""
@@ -325,7 +325,7 @@ def parse_definition(block, code):
         while block_id:
             if block_id in visited:
                 break
-            temp = parse_block(children[block_id], code)
+            temp = parse_dispacher_python(children[block_id], code)
             parsed_func += f"    {temp}\n"
             visited.add(block_id)
             block_id = children[block_id]["next"]
@@ -338,31 +338,31 @@ def parse_definition(block, code):
 
 
 #This is the master key function, add conditions to add a new block
-def parse_block(block, code):
+def parse_dispacher_python(block, code):
     blocktype = block["type"]
     x = None
     if blocktype == "call":
-        x = parse_call(block, code)
+        x = parse_call_python(block, code)
 
     elif blocktype == "multiinputblock":
-        x = parse_multiinputblock(block, code)
+        x = parse_multiinputblock_python(block, code)
 
     elif blocktype == "definition":
-        x = parse_definition(block, code)
+        x = parse_definition_python(block, code)
 
     elif blocktype == "return":
-        x = parse_return(block, code)
+        x = parse_return_python(block, code)
 
     elif blocktype == "sum":
-        x = parse_sum(block, code)
+        x = parse_sum_python(block, code)
 
     elif blocktype == "var":
-        x = parse_var(block, code)
+        x = parse_var_python(block, code)
     
     return x
    
     
-def parse_var(block, code):
+def parse_var_python(block, code):
     value = block["inputs"]["value"]
     varname = value[0]
     dtype = block["inputs"]["type"]
@@ -382,7 +382,7 @@ def parse_var(block, code):
     else:
         block_id = value[1]
         other_block = code["blocks"][block_id]
-        parsed_block = parse_block(other_block, code)
+        parsed_block = parse_dispacher_python(other_block, code)
         var = f"{varname} = {parsed_block}\n"
         return var
     
@@ -400,7 +400,7 @@ def general_parser_python():
     definitions = code["definitions"]
     for definition in definitions:
         defblock = definitions[definition]["defblock"]
-        parsed_definition = parse_block(code["blocks"][defblock], code)
+        parsed_definition = parse_dispacher_python(code["blocks"][defblock], code)
         parsed_code += parsed_definition
         
     for script in scripts:
@@ -409,7 +409,7 @@ def general_parser_python():
         while block_id:
             if block_id in visited:
                 break
-            temp = parse_block(blocks[block_id], code)
+            temp = parse_dispacher_python(blocks[block_id], code)
             parsed_code += temp
             visited.add(block_id)
             block_id = blocks[block_id]["next"]
