@@ -32,7 +32,7 @@
         "block-2": {
             "type": "call",
             "inputs": {
-                "type" : "call?hello-world",
+                "type" : "call?hello_world",
                 "value" : ["block-3"]
             },
             "x" : null,
@@ -56,7 +56,7 @@
             "type": "definition",
             "inputs" : {
                 "type" : "string",
-                "value" : ["hello-world"]
+                "value" : ["hello_world"]
             },
             "x" : 54,
             "y" : 22,
@@ -101,7 +101,7 @@
 
     },
     "definitions" : {
-        "hello-world" : {
+        "hello_world" : {
             "type": "function",
             "defblock": "block-4",
             "required_vars": {"name" : "", "message" : "str"}

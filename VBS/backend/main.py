@@ -412,7 +412,7 @@ def general_parser():
         
     
 x = general_parser()
-with open(f"{ROOT_DIR}/backend/output.json", "w+") as f:
+with open(f"{ROOT_DIR}/backend/output.py", "w+") as f:
     f.write(str(x))
 #FOR THE FRONTEND DEVS, FUNCTIONS SHOULD ALWAYS GO BEFORE OTHER BLOCKS IN project.json.
 
