@@ -153,7 +153,8 @@ master_key = {
 def parse_dispacher_python(block, code):
     blocktype = block["type"]
     x = master_key[blocktype]
-    return x if x else "Unknown Block"
+    block = x(block, code)
+    return block if block else "Unknown Block"
 
 
 def general_parser_python(code):
