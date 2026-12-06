@@ -26,7 +26,7 @@
             "x" : 12,
             "y" : 12,
             "children" : {},
-            "next" : ""
+            "next" : "block-4"
         },
 
         "block-2": {
@@ -44,50 +44,63 @@
             "type": "multiinputblock",
             "inputs": {
                 "type" : "string:string",
-                "value" : ["jhon", ", Welcome"]
+                "value" : ["'jhon'", "'Hello, Welcome'"]
             },
             "x" : null,
             "y" : null,
             "children" : {},
             "next" : ""
         },
+        
+        "block-4": {
+            "type": "print",
+            "inputs": {
+                "type" : "var:string",
+                "value" : ["x", "'ciao'"]
+            },
+            "x" : null,
+            "y" : null,
+            "children" : {},
+            "next" : ""
+        },
+        
 
-        "block-4":{
+        "block-5":{
             "type": "definition",
             "inputs" : {
-                "type" : "string",
+                "type" : "func",
                 "value" : ["hello_world"]
             },
             "x" : 54,
             "y" : 22,
             "children" : {
-                "block-5": {
+                "block-6": {
                     "type": "return",
                     "inputs": {
                         "type" : "block",
-                        "value" : ["block-6"]
+                        "value" : ["block-7"]
                     },
                     "x" : null,
                     "y" : null,
                     "children" : {},
                     "next" : ""
                 },
-                "block-6" : {
+                "block-7" : {
                     "type" : "sum",
                     "inputs" : {
                         "type": "var:block",
-                        "value": ["name", "block-7"]
+                        "value": ["name", "block-8"]
                     },
                     "x": null,
                     "y": null,
                     "children" : {},
                     "next": ""
                 },
-                "block-7" : {
+                "block-8" : {
                     "type" : "sum",
                     "inputs" : {
                         "type": "var:string",
-                        "value": ["message", "test"]
+                        "value": ["message", "'test'"]
                     },
                     "x": null,
                     "y": null,
@@ -103,7 +116,7 @@
     "definitions" : {
         "hello_world" : {
             "type": "function",
-            "defblock": "block-4",
+            "defblock": "block-5",
             "required_vars": {"name" : "", "message" : "str"}
         }
     }

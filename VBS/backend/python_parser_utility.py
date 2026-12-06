@@ -40,12 +40,7 @@ def parse_call_python(block, code):
         parsed_call = f"{func_name}()\n"
     return parsed_call
 
-multiinput_block_master_key = {
-    "string" : "'{}'",
-    "var" : "{}",
-    "literal" : "{}",
-    "block" : {}
-}
+
 
 def parse_sum_python(block, code):
     types = block["inputs"]["type"].split(":")
@@ -55,8 +50,7 @@ def parse_sum_python(block, code):
     for value in values:
         
         if "block" not in value:
-            template = multiinput_block_master_key.get(types[i])
-            value = template.format(value)
+            
             parsed_sum += f"{value} " if i == 0 else f"+ {value}"
 
         else:
@@ -75,8 +69,8 @@ def parse_multiinputblock_python(block, code):
     parsed = ""
     for stuff in values:
         if "block" not in stuff:
-            template =f"{multiinput_block_master_key.get(types[i])}, " if i != number -1 else f"{multiinput_block_master_key.get(types[i])}"
-            parsed += template.format(stuff)
+            parsed_stuff =f"{stuff}, " if i != number -1 else f"{stuff}"
+            parsed += parsed_stuff
 
         else:
             other_block= code["blocks"][stuff]
@@ -137,6 +131,19 @@ def parse_var_python(block, code):
         parsed_block = parse_dispacher_python(other_block, code)
         var = f"{varname} = {parsed_block}\n"
         return var
+
+
+def parse_print_python(block, code):
+    value = block["inputs"]["value"]
+    parsed_values = []
+    for val in value:
+        if "block" in val:
+            other_block = find_block(val, code["blocks"])
+            parsed_block = parse_dispacher_python(other_block, code)
+            parsed_values.append(parsed_block)
+        else:
+            parsed_values.append(val)
+    return f"print({', '.join(parsed_values)})"
     
 
 
@@ -146,7 +153,8 @@ master_key = {
     "definition" : parse_definition_python,
     "return" : parse_return_python,
     "sum" : parse_sum_python,
-    "var": parse_var_python
+    "var": parse_var_python,
+    "print": parse_print_python
 }
 
 #This is the master key function, add conditions to add a new block
@@ -180,4 +188,4 @@ def general_parser_python(code):
             parsed_code += temp
             visited.add(block_id)
             block_id = blocks[block_id]["next"]
-    return  jsonify({"code" : parsed_code}, 200)
+    return parsed_code # jsonify({"code" : parsed_code}, 200)
