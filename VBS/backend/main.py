@@ -1,7 +1,6 @@
 import pathlib
 import sqlite3
 from datetime import date
-from functools import wraps
 
 from flask import (
     Flask,
@@ -13,22 +12,31 @@ from flask import (
     session,
     url_for,
 )
+from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
+
 from werkzeug import security
 
-
-def login_required(f):
-    @wraps(f)
-    def decorated_function(*args, **kwargs):
-        if 'email' not in session:
-            return redirect(url_for('login'))
-        return f(*args, **kwargs)
-    return decorated_function
 
 ROOT_DIR = str(pathlib.Path(__file__).parent.parent.resolve())
 
 app = Flask(__name__, template_folder=f"{ROOT_DIR}/frontend/templates", static_folder=f"{ROOT_DIR}/frontend/static")
-app.secret_key = "vbs-7f3a9c82e1b640d5a0f6c93b2e8d147a"
+app.secret_key = "vbs-7f3a9c82e1b640d5a0f6c93b2e8d147a"#WTF IS THIS? -Ilsecco this should be os.urandom(16)
 DATABASE = f"{ROOT_DIR}/backend/database.db"
+
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=True
+)
+
+login_manager = LoginManager()
+login_manager.init_app(app)
+login_manager.login_view = "login"
+
+class User(UserMixin):
+    def __init__(self, id, username):
+        self.id = id
+        self.username = username
 
 @app.route('/project-image/<path:filename>')
 def project_image(filename):
@@ -49,12 +57,20 @@ def close_connection(exception):
     if db is not None:
         db.close()
 
+@login_manager.user_loader
+def user_loader(user_id):
+    db = get_db()
+    user = db.execute("SELECT id, username FROM users WHERE id = ?", (user_id,)).fetchone()
+    if not User:
+        return None
+    return User(user[0], user[1])
+
 
 @app.route('/', methods=['GET'])
 def index():
     user = None
 
-    if 'email' in session:
+    if current_user.is_authenticated:
         con = get_db()
         con.row_factory = sqlite3.Row
 
@@ -65,9 +81,9 @@ def index():
                 description, created_at, friends, peoplefollowed,
                 totaltime_mnt, programtime_mnt, bestlongesttime_sec
             FROM users
-            WHERE email = ?
+            WHERE username = ?
             """,
-            (session['email'],)
+            (current_user.username,)
         ).fetchone()
 
         if row:
@@ -155,8 +171,8 @@ def login():
                 return render_template("login.html", error="Invalid email or password", Email_log=email, Password_log=password)
             if security.check_password_hash(password_hased[0], password):
                 session.clear()
-                session['email'] = email
-                session['username'] = con.execute("SELECT username FROM users WHERE email = ?", (email,)).fetchone()[0]
+                user = con.execute("SELECT id, username FROM users WHERE email = ?", (email,)).fetchone()
+                login_user(User(user[0], user[1]))
                 return redirect(url_for('index'))
             else:
                 return render_template("login.html", error="Invalid email or password", Email_log=email, Password_log=password)
@@ -187,9 +203,8 @@ def register():
                 return render_template("login.html", error="User with this email or username already exists." , show_sign_up=True, Name=Name, Username=Username, Email=Email, Birthdate=Birthdate)
             con.execute("INSERT INTO users (name, username, email, password, birthdate) VALUES (?, ?, ?, ?, ?)", (Name, Username, Email, hashed_password, Birthdate))
             con.commit()
-            
-            session['email'] = Email
-            session['username'] = Username
+            user = con.execute("SELECT id, username FROM users WHERE email = ?", (Email,)).fetchone()
+            login_user(User(user[0], user[1]))
             return redirect(url_for('index'))
         else:
             return render_template("login.html", error="Please fill in all fields.", show_sign_up=True, Name=Name, Username=Username, Email=Email, Birthdate=Birthdate)
@@ -202,12 +217,12 @@ def dashboard():
 @app.route('/logout', methods=['GET'])
 @login_required
 def logout():
-    session.clear()
+    logout_user()
     return redirect(url_for('login'))
 
 @app.route('/mipage', methods=['GET'])
 @login_required
 def mipage():
-    return send_from_directory(f"{ROOT_DIR}/frontend/my", "mipage.html")
+    return send_from_directory(f"{ROOT_DIR}/frontend/my", "mipage.html") #Why not render_template() ?? -AD
 
 app.run(debug=True)
