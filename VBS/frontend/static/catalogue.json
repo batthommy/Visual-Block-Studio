@@ -1,0 +1,713 @@
+{
+    "Module": {
+        "category": "mod",
+        "fields": {
+            "body": "list[ast.stmt]",
+            "type_ignores": "list[ast.type_ignore]"
+        }
+    },
+    "Interactive": {
+        "category": "mod",
+        "fields": {
+            "body": "list[ast.stmt]"
+        }
+    },
+    "Expression": {
+        "category": "mod",
+        "fields": {
+            "body": "<class 'ast.expr'>"
+        }
+    },
+    "FunctionType": {
+        "category": "mod",
+        "fields": {
+            "argtypes": "list[ast.expr]",
+            "returns": "<class 'ast.expr'>"
+        }
+    },
+    "FunctionDef": {
+        "category": "stmt",
+        "fields": {
+            "name": "<class 'str'>",
+            "args": "<class 'ast.arguments'>",
+            "body": "list[ast.stmt]",
+            "decorator_list": "list[ast.expr]",
+            "returns": "ast.expr | None",
+            "type_comment": "str | None",
+            "type_params": "list[ast.type_param]"
+        }
+    },
+    "AsyncFunctionDef": {
+        "category": "stmt",
+        "fields": {
+            "name": "<class 'str'>",
+            "args": "<class 'ast.arguments'>",
+            "body": "list[ast.stmt]",
+            "decorator_list": "list[ast.expr]",
+            "returns": "ast.expr | None",
+            "type_comment": "str | None",
+            "type_params": "list[ast.type_param]"
+        }
+    },
+    "ClassDef": {
+        "category": "stmt",
+        "fields": {
+            "name": "<class 'str'>",
+            "bases": "list[ast.expr]",
+            "keywords": "list[ast.keyword]",
+            "body": "list[ast.stmt]",
+            "decorator_list": "list[ast.expr]",
+            "type_params": "list[ast.type_param]"
+        }
+    },
+    "Return": {
+        "category": "stmt",
+        "fields": {
+            "value": "ast.expr | None"
+        }
+    },
+    "Delete": {
+        "category": "stmt",
+        "fields": {
+            "targets": "list[ast.expr]"
+        }
+    },
+    "Assign": {
+        "category": "stmt",
+        "fields": {
+            "targets": "list[ast.expr]",
+            "value": "<class 'ast.expr'>",
+            "type_comment": "str | None"
+        }
+    },
+    "TypeAlias": {
+        "category": "stmt",
+        "fields": {
+            "name": "<class 'ast.expr'>",
+            "type_params": "list[ast.type_param]",
+            "value": "<class 'ast.expr'>"
+        }
+    },
+    "AugAssign": {
+        "category": "stmt",
+        "fields": {
+            "target": "<class 'ast.expr'>",
+            "op": "<class 'ast.operator'>",
+            "value": "<class 'ast.expr'>"
+        }
+    },
+    "AnnAssign": {
+        "category": "stmt",
+        "fields": {
+            "target": "<class 'ast.expr'>",
+            "annotation": "<class 'ast.expr'>",
+            "value": "ast.expr | None",
+            "simple": "<class 'int'>"
+        }
+    },
+    "For": {
+        "category": "stmt",
+        "fields": {
+            "target": "<class 'ast.expr'>",
+            "iter": "<class 'ast.expr'>",
+            "body": "list[ast.stmt]",
+            "orelse": "list[ast.stmt]",
+            "type_comment": "str | None"
+        }
+    },
+    "AsyncFor": {
+        "category": "stmt",
+        "fields": {
+            "target": "<class 'ast.expr'>",
+            "iter": "<class 'ast.expr'>",
+            "body": "list[ast.stmt]",
+            "orelse": "list[ast.stmt]",
+            "type_comment": "str | None"
+        }
+    },
+    "While": {
+        "category": "stmt",
+        "fields": {
+            "test": "<class 'ast.expr'>",
+            "body": "list[ast.stmt]",
+            "orelse": "list[ast.stmt]"
+        }
+    },
+    "If": {
+        "category": "stmt",
+        "fields": {
+            "test": "<class 'ast.expr'>",
+            "body": "list[ast.stmt]",
+            "orelse": "list[ast.stmt]"
+        }
+    },
+    "With": {
+        "category": "stmt",
+        "fields": {
+            "items": "list[ast.withitem]",
+            "body": "list[ast.stmt]",
+            "type_comment": "str | None"
+        }
+    },
+    "AsyncWith": {
+        "category": "stmt",
+        "fields": {
+            "items": "list[ast.withitem]",
+            "body": "list[ast.stmt]",
+            "type_comment": "str | None"
+        }
+    },
+    "Match": {
+        "category": "stmt",
+        "fields": {
+            "subject": "<class 'ast.expr'>",
+            "cases": "list[ast.match_case]"
+        }
+    },
+    "Raise": {
+        "category": "stmt",
+        "fields": {
+            "exc": "ast.expr | None",
+            "cause": "ast.expr | None"
+        }
+    },
+    "Try": {
+        "category": "stmt",
+        "fields": {
+            "body": "list[ast.stmt]",
+            "handlers": "list[ast.excepthandler]",
+            "orelse": "list[ast.stmt]",
+            "finalbody": "list[ast.stmt]"
+        }
+    },
+    "TryStar": {
+        "category": "stmt",
+        "fields": {
+            "body": "list[ast.stmt]",
+            "handlers": "list[ast.excepthandler]",
+            "orelse": "list[ast.stmt]",
+            "finalbody": "list[ast.stmt]"
+        }
+    },
+    "Assert": {
+        "category": "stmt",
+        "fields": {
+            "test": "<class 'ast.expr'>",
+            "msg": "ast.expr | None"
+        }
+    },
+    "Import": {
+        "category": "stmt",
+        "fields": {
+            "names": "list[ast.alias]"
+        }
+    },
+    "ImportFrom": {
+        "category": "stmt",
+        "fields": {
+            "module": "str | None",
+            "names": "list[ast.alias]",
+            "level": "int | None"
+        }
+    },
+    "Global": {
+        "category": "stmt",
+        "fields": {
+            "names": "list[str]"
+        }
+    },
+    "Nonlocal": {
+        "category": "stmt",
+        "fields": {
+            "names": "list[str]"
+        }
+    },
+    "Expr": {
+        "category": "stmt",
+        "fields": {
+            "value": "<class 'ast.expr'>"
+        }
+    },
+    "Pass": {
+        "category": "stmt",
+        "fields": {}
+    },
+    "Break": {
+        "category": "stmt",
+        "fields": {}
+    },
+    "Continue": {
+        "category": "stmt",
+        "fields": {}
+    },
+    "BoolOp": {
+        "category": "expr",
+        "fields": {
+            "op": "<class 'ast.boolop'>",
+            "values": "list[ast.expr]"
+        }
+    },
+    "NamedExpr": {
+        "category": "expr",
+        "fields": {
+            "target": "<class 'ast.expr'>",
+            "value": "<class 'ast.expr'>"
+        }
+    },
+    "BinOp": {
+        "category": "expr",
+        "fields": {
+            "left": "<class 'ast.expr'>",
+            "op": "<class 'ast.operator'>",
+            "right": "<class 'ast.expr'>"
+        }
+    },
+    "UnaryOp": {
+        "category": "expr",
+        "fields": {
+            "op": "<class 'ast.unaryop'>",
+            "operand": "<class 'ast.expr'>"
+        }
+    },
+    "Lambda": {
+        "category": "expr",
+        "fields": {
+            "args": "<class 'ast.arguments'>",
+            "body": "<class 'ast.expr'>"
+        }
+    },
+    "IfExp": {
+        "category": "expr",
+        "fields": {
+            "test": "<class 'ast.expr'>",
+            "body": "<class 'ast.expr'>",
+            "orelse": "<class 'ast.expr'>"
+        }
+    },
+    "Dict": {
+        "category": "expr",
+        "fields": {
+            "keys": "list[ast.expr]",
+            "values": "list[ast.expr]"
+        }
+    },
+    "Set": {
+        "category": "expr",
+        "fields": {
+            "elts": "list[ast.expr]"
+        }
+    },
+    "ListComp": {
+        "category": "expr",
+        "fields": {
+            "elt": "<class 'ast.expr'>",
+            "generators": "list[ast.comprehension]"
+        }
+    },
+    "SetComp": {
+        "category": "expr",
+        "fields": {
+            "elt": "<class 'ast.expr'>",
+            "generators": "list[ast.comprehension]"
+        }
+    },
+    "DictComp": {
+        "category": "expr",
+        "fields": {
+            "key": "<class 'ast.expr'>",
+            "value": "<class 'ast.expr'>",
+            "generators": "list[ast.comprehension]"
+        }
+    },
+    "GeneratorExp": {
+        "category": "expr",
+        "fields": {
+            "elt": "<class 'ast.expr'>",
+            "generators": "list[ast.comprehension]"
+        }
+    },
+    "Await": {
+        "category": "expr",
+        "fields": {
+            "value": "<class 'ast.expr'>"
+        }
+    },
+    "Yield": {
+        "category": "expr",
+        "fields": {
+            "value": "ast.expr | None"
+        }
+    },
+    "YieldFrom": {
+        "category": "expr",
+        "fields": {
+            "value": "<class 'ast.expr'>"
+        }
+    },
+    "Compare": {
+        "category": "expr",
+        "fields": {
+            "left": "<class 'ast.expr'>",
+            "ops": "list[ast.cmpop]",
+            "comparators": "list[ast.expr]"
+        }
+    },
+    "Call": {
+        "category": "expr",
+        "fields": {
+            "func": "<class 'ast.expr'>",
+            "args": "list[ast.expr]",
+            "keywords": "list[ast.keyword]"
+        }
+    },
+    "FormattedValue": {
+        "category": "expr",
+        "fields": {
+            "value": "<class 'ast.expr'>",
+            "conversion": "<class 'int'>",
+            "format_spec": "ast.expr | None"
+        }
+    },
+    "JoinedStr": {
+        "category": "expr",
+        "fields": {
+            "values": "list[ast.expr]"
+        }
+    },
+    "Constant": {
+        "category": "expr",
+        "fields": {
+            "value": "<class 'object'>",
+            "kind": "str | None"
+        }
+    },
+    "Attribute": {
+        "category": "expr",
+        "fields": {
+            "value": "<class 'ast.expr'>",
+            "attr": "<class 'str'>",
+            "ctx": "<class 'ast.expr_context'>"
+        }
+    },
+    "Subscript": {
+        "category": "expr",
+        "fields": {
+            "value": "<class 'ast.expr'>",
+            "slice": "<class 'ast.expr'>",
+            "ctx": "<class 'ast.expr_context'>"
+        }
+    },
+    "Starred": {
+        "category": "expr",
+        "fields": {
+            "value": "<class 'ast.expr'>",
+            "ctx": "<class 'ast.expr_context'>"
+        }
+    },
+    "Name": {
+        "category": "expr",
+        "fields": {
+            "id": "<class 'str'>",
+            "ctx": "<class 'ast.expr_context'>"
+        }
+    },
+    "List": {
+        "category": "expr",
+        "fields": {
+            "elts": "list[ast.expr]",
+            "ctx": "<class 'ast.expr_context'>"
+        }
+    },
+    "Tuple": {
+        "category": "expr",
+        "fields": {
+            "elts": "list[ast.expr]",
+            "ctx": "<class 'ast.expr_context'>"
+        }
+    },
+    "Slice": {
+        "category": "expr",
+        "fields": {
+            "lower": "ast.expr | None",
+            "upper": "ast.expr | None",
+            "step": "ast.expr | None"
+        }
+    },
+    "Load": {
+        "category": "expr_context",
+        "fields": {}
+    },
+    "Store": {
+        "category": "expr_context",
+        "fields": {}
+    },
+    "Del": {
+        "category": "expr_context",
+        "fields": {}
+    },
+    "And": {
+        "category": "boolop",
+        "fields": {}
+    },
+    "Or": {
+        "category": "boolop",
+        "fields": {}
+    },
+    "Add": {
+        "category": "operator",
+        "fields": {}
+    },
+    "Sub": {
+        "category": "operator",
+        "fields": {}
+    },
+    "Mult": {
+        "category": "operator",
+        "fields": {}
+    },
+    "MatMult": {
+        "category": "operator",
+        "fields": {}
+    },
+    "Div": {
+        "category": "operator",
+        "fields": {}
+    },
+    "Mod": {
+        "category": "operator",
+        "fields": {}
+    },
+    "Pow": {
+        "category": "operator",
+        "fields": {}
+    },
+    "LShift": {
+        "category": "operator",
+        "fields": {}
+    },
+    "RShift": {
+        "category": "operator",
+        "fields": {}
+    },
+    "BitOr": {
+        "category": "operator",
+        "fields": {}
+    },
+    "BitXor": {
+        "category": "operator",
+        "fields": {}
+    },
+    "BitAnd": {
+        "category": "operator",
+        "fields": {}
+    },
+    "FloorDiv": {
+        "category": "operator",
+        "fields": {}
+    },
+    "Invert": {
+        "category": "unaryop",
+        "fields": {}
+    },
+    "Not": {
+        "category": "unaryop",
+        "fields": {}
+    },
+    "UAdd": {
+        "category": "unaryop",
+        "fields": {}
+    },
+    "USub": {
+        "category": "unaryop",
+        "fields": {}
+    },
+    "Eq": {
+        "category": "cmpop",
+        "fields": {}
+    },
+    "NotEq": {
+        "category": "cmpop",
+        "fields": {}
+    },
+    "Lt": {
+        "category": "cmpop",
+        "fields": {}
+    },
+    "LtE": {
+        "category": "cmpop",
+        "fields": {}
+    },
+    "Gt": {
+        "category": "cmpop",
+        "fields": {}
+    },
+    "GtE": {
+        "category": "cmpop",
+        "fields": {}
+    },
+    "Is": {
+        "category": "cmpop",
+        "fields": {}
+    },
+    "IsNot": {
+        "category": "cmpop",
+        "fields": {}
+    },
+    "In": {
+        "category": "cmpop",
+        "fields": {}
+    },
+    "NotIn": {
+        "category": "cmpop",
+        "fields": {}
+    },
+    "comprehension": {
+        "category": "AST",
+        "fields": {
+            "target": "<class 'ast.expr'>",
+            "iter": "<class 'ast.expr'>",
+            "ifs": "list[ast.expr]",
+            "is_async": "<class 'int'>"
+        }
+    },
+    "ExceptHandler": {
+        "category": "excepthandler",
+        "fields": {
+            "type": "ast.expr | None",
+            "name": "str | None",
+            "body": "list[ast.stmt]"
+        }
+    },
+    "arguments": {
+        "category": "AST",
+        "fields": {
+            "posonlyargs": "list[ast.arg]",
+            "args": "list[ast.arg]",
+            "vararg": "ast.arg | None",
+            "kwonlyargs": "list[ast.arg]",
+            "kw_defaults": "list[ast.expr]",
+            "kwarg": "ast.arg | None",
+            "defaults": "list[ast.expr]"
+        }
+    },
+    "arg": {
+        "category": "AST",
+        "fields": {
+            "arg": "<class 'str'>",
+            "annotation": "ast.expr | None",
+            "type_comment": "str | None"
+        }
+    },
+    "keyword": {
+        "category": "AST",
+        "fields": {
+            "arg": "str | None",
+            "value": "<class 'ast.expr'>"
+        }
+    },
+    "alias": {
+        "category": "AST",
+        "fields": {
+            "name": "<class 'str'>",
+            "asname": "str | None"
+        }
+    },
+    "withitem": {
+        "category": "AST",
+        "fields": {
+            "context_expr": "<class 'ast.expr'>",
+            "optional_vars": "ast.expr | None"
+        }
+    },
+    "match_case": {
+        "category": "AST",
+        "fields": {
+            "pattern": "<class 'ast.pattern'>",
+            "guard": "ast.expr | None",
+            "body": "list[ast.stmt]"
+        }
+    },
+    "MatchValue": {
+        "category": "pattern",
+        "fields": {
+            "value": "<class 'ast.expr'>"
+        }
+    },
+    "MatchSingleton": {
+        "category": "pattern",
+        "fields": {
+            "value": "<class 'object'>"
+        }
+    },
+    "MatchSequence": {
+        "category": "pattern",
+        "fields": {
+            "patterns": "list[ast.pattern]"
+        }
+    },
+    "MatchMapping": {
+        "category": "pattern",
+        "fields": {
+            "keys": "list[ast.expr]",
+            "patterns": "list[ast.pattern]",
+            "rest": "str | None"
+        }
+    },
+    "MatchClass": {
+        "category": "pattern",
+        "fields": {
+            "cls": "<class 'ast.expr'>",
+            "patterns": "list[ast.pattern]",
+            "kwd_attrs": "list[str]",
+            "kwd_patterns": "list[ast.pattern]"
+        }
+    },
+    "MatchStar": {
+        "category": "pattern",
+        "fields": {
+            "name": "str | None"
+        }
+    },
+    "MatchAs": {
+        "category": "pattern",
+        "fields": {
+            "pattern": "ast.pattern | None",
+            "name": "str | None"
+        }
+    },
+    "MatchOr": {
+        "category": "pattern",
+        "fields": {
+            "patterns": "list[ast.pattern]"
+        }
+    },
+    "TypeIgnore": {
+        "category": "type_ignore",
+        "fields": {
+            "lineno": "<class 'int'>",
+            "tag": "<class 'str'>"
+        }
+    },
+    "TypeVar": {
+        "category": "type_param",
+        "fields": {
+            "name": "<class 'str'>",
+            "bound": "ast.expr | None",
+            "default_value": "ast.expr | None"
+        }
+    },
+    "ParamSpec": {
+        "category": "type_param",
+        "fields": {
+            "name": "<class 'str'>",
+            "default_value": "ast.expr | None"
+        }
+    },
+    "TypeVarTuple": {
+        "category": "type_param",
+        "fields": {
+            "name": "<class 'str'>",
+            "default_value": "ast.expr | None"
+        }
+    }
+}

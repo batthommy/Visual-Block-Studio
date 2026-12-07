@@ -1,21 +1,21 @@
 {
-    "type": "Module",
+    "_type": "Module",
     "body": [
         {
-            "type": "FunctionDef",
+            "_type": "FunctionDef",
             "name": "add",
             "args": {
-                "type": "arguments",
+                "_type": "arguments",
                 "posonlyargs": [],
                 "args": [
                     {
-                        "type": "arg",
+                        "_type": "arg",
                         "arg": "a",
                         "annotation": null,
                         "type_comment": null
                     },
                     {
-                        "type": "arg",
+                        "_type": "arg",
                         "arg": "b",
                         "annotation": null,
                         "type_comment": null
@@ -29,24 +29,24 @@
             },
             "body": [
                 {
-                    "type": "Return",
+                    "_type": "Return",
                     "value": {
-                        "type": "BinOp",
+                        "_type": "BinOp",
                         "left": {
-                            "type": "Name",
+                            "_type": "Name",
                             "id": "a",
                             "ctx": {
-                                "type": "Load"
+                                "_type": "Load"
                             }
                         },
                         "op": {
-                            "type": "Add"
+                            "_type": "Add"
                         },
                         "right": {
-                            "type": "Name",
+                            "_type": "Name",
                             "id": "b",
                             "ctx": {
-                                "type": "Load"
+                                "_type": "Load"
                             }
                         }
                     }
@@ -58,34 +58,34 @@
             "type_params": []
         },
         {
-            "type": "Expr",
+            "_type": "Expr",
             "value": {
-                "type": "Call",
+                "_type": "Call",
                 "func": {
-                    "type": "Name",
+                    "_type": "Name",
                     "id": "print",
                     "ctx": {
-                        "type": "Load"
+                        "_type": "Load"
                     }
                 },
                 "args": [
                     {
-                        "type": "Call",
+                        "_type": "Call",
                         "func": {
-                            "type": "Name",
+                            "_type": "Name",
                             "id": "add",
                             "ctx": {
-                                "type": "Load"
+                                "_type": "Load"
                             }
                         },
                         "args": [
                             {
-                                "type": "Constant",
+                                "_type": "Constant",
                                 "value": 3,
                                 "kind": null
                             },
                             {
-                                "type": "Constant",
+                                "_type": "Constant",
                                 "value": 5,
                                 "kind": null
                             }

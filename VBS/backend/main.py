@@ -4,7 +4,7 @@ from datetime import date
 from functools import wraps
 import json
 import ast
-
+from utilities import python_utils
 from flask import (
     Flask,
     g,
@@ -18,7 +18,7 @@ from flask import (
 )
 from werkzeug import security
 
-from VBS.backend.test import deserialize
+
 
 
 def login_required(f):
@@ -223,64 +223,24 @@ def mipage():
 
 #FOR THE FRONTEND DEVS: FUNCTIONS CAN NOW BE IN WHATEVER ORDER IN project.json.
 
-@app.route("/api/python_parser", methods = ["POST"])
-def python_deserializer():
+@app.route("/api/python_parserAST", methods = ["POST"])
+def python_deserializerAST():
     
-    deserialized = ast.fix_missing_locations(deserialize_python(request.get_json()))
+    deserialized = ast.fix_missing_locations(python_utils.deserialize_pythonAST(request.get_json()))
     return ast.unparse(deserialized)
 
-@app.route("/api/python_serializer", methods = ["POST"])     
-def python_serializer(): 
-    return json.dumps(ast.parse(request.get_json()), default=serialize_python, indent=4)
-
-def serialize_python(node):
-
-    if isinstance(node, bytes):
-        return {
-            "type": "__bytes__",
-            "value": list(node)
-        }
-
-    if isinstance(node, complex):
-        return {
-            "type": "__complex__",
-            "real": node.real,
-            "imag": node.imag
-        }
-
-    if node is Ellipsis:
-        return {
-            "type": "__ellipsis__"
-        }
-
-    return {
-        "type": type(node).__name__,
-        **dict(ast.iter_fields(node))
-        }
-
-def deserialize_python(data):
-    if isinstance(data, dict):
+@app.route("/api/python_serializerAST", methods = ["POST"])     
+def python_serializerAST(): 
+    return json.dumps(ast.parse(request.get_json()), default=python_utils.serialize_pythonAST, indent=4)
 
 
-        if data["type"] == "__bytes__":
-            return bytes(data["value"])
 
-        if data["type"] == "__complex__":
-            return complex(data["real"], data["imag"])
+with open(f"{ROOT_DIR}/frontend/static/catalogue.json", "w+") as f:
+    json.dump(python_utils.catalogue(), f, indent=4)
 
-        if data["type"] == "__ellipsis__":
-            return Ellipsis
 
-        cls = getattr(ast, data.get("type"), None)
-        if cls:
-            fields = {}
-            for key, value in data.items():
-                if key != "type":
-                    fields[key] = deserialize_python(value)
-            return cls(**fields)
-    elif isinstance(data, list):
-        return [deserialize_python(item) for item in data]
-    else:
-        return data
 
-app.run(debug=True)
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
