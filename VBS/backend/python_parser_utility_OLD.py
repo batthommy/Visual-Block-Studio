@@ -1,5 +1,5 @@
 from flask import jsonify
-
+#THIS SCRIPT IS UNCALLED AND CAN BE SAFELY DELETED.
 def find_block(block_id, blocks):
     for block in blocks:
         if block == block_id:

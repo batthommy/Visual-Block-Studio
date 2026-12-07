@@ -3,7 +3,7 @@ import sqlite3
 from datetime import date
 from functools import wraps
 import json
-from python_parser_utility import general_parser_python
+import ast
 
 from flask import (
     Flask,
@@ -17,6 +17,8 @@ from flask import (
     jsonify
 )
 from werkzeug import security
+
+from VBS.backend.test import deserialize
 
 
 def login_required(f):
@@ -222,12 +224,33 @@ def mipage():
 #FOR THE FRONTEND DEVS: FUNCTIONS CAN NOW BE IN WHATEVER ORDER IN project.json.
 
 @app.route("/api/python_parser", methods = ["POST"])
-def call_py_parser():
-    data = request.get_json()
-    return general_parser_python(data)
-        
-   
+def python_deserializer():
+    
+    deserialized = ast.fix_missing_locations(deserialize_python(request.get_json()))
+    return ast.unparse(deserialized)
 
+@app.route("/api/python_serializer", methods = ["POST"])     
+def python_serializer(): 
+    return json.dumps(ast.parse(request.get_json()), default=serialize_python, indent=4)
 
+def serialize_python(node):
+    return {
+        "type": type(node).__name__,
+        **dict(ast.iter_fields(node))
+        }
+
+def deserialize_python(data):
+    if isinstance(data, dict):
+        cls = getattr(ast, data.get("type"), None)
+        if cls:
+            fields = {}
+            for key, value in data.items():
+                if key != "type":
+                    fields[key] = deserialize_python(value)
+            return cls(**fields)
+    elif isinstance(data, list):
+        return [deserialize_python(item) for item in data]
+    else:
+        return data
 
 app.run(debug=True)

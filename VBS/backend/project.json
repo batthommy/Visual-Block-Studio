@@ -1,123 +1,101 @@
 {
-    "project-info": 
+    "type": "Module",
+    "body": [
         {
-            "title": "Project Title",
-            "description": "Project Description",
-            "owner_id": 0,
-            "team_ids": [0,0,0,0],
-            "created_at": "creation date",
-            "last_updated": "last update date",
-            "status": "Project Status",
-            "category": "Project Category",
-            "language": "Programming Language"
-        },
-    "scripts" : {
-        "script-1" : {
-            "first-block" : "block-1"
-        }
-    },
-    "blocks": {
-        "block-1": {
-            "type": "var",
-            "inputs": {
-                "type" : "block",
-                "value" : ["x", "block-2"]
-            },
-            "x" : 12,
-            "y" : 12,
-            "children" : {},
-            "next" : "block-4"
-        },
-
-        "block-2": {
-            "type": "call",
-            "inputs": {
-                "type" : "call?hello_world",
-                "value" : ["block-3"]
-            },
-            "x" : null,
-            "y" : null,
-            "children" : {},
-            "next" : ""
-        },        
-        "block-3": {
-            "type": "multiinputblock",
-            "inputs": {
-                "type" : "string:string",
-                "value" : ["'jhon'", "'Hello, Welcome'"]
-            },
-            "x" : null,
-            "y" : null,
-            "children" : {},
-            "next" : ""
-        },
-        
-        "block-4": {
-            "type": "print",
-            "inputs": {
-                "type" : "var:string",
-                "value" : ["x", "'ciao'"]
-            },
-            "x" : null,
-            "y" : null,
-            "children" : {},
-            "next" : ""
-        },
-        
-
-        "block-5":{
-            "type": "definition",
-            "inputs" : {
-                "type" : "func",
-                "value" : ["hello_world"]
-            },
-            "x" : 54,
-            "y" : 22,
-            "children" : {
-                "block-6": {
-                    "type": "return",
-                    "inputs": {
-                        "type" : "block",
-                        "value" : ["block-7"]
+            "type": "FunctionDef",
+            "name": "add",
+            "args": {
+                "type": "arguments",
+                "posonlyargs": [],
+                "args": [
+                    {
+                        "type": "arg",
+                        "arg": "a",
+                        "annotation": null,
+                        "type_comment": null
                     },
-                    "x" : null,
-                    "y" : null,
-                    "children" : {},
-                    "next" : ""
-                },
-                "block-7" : {
-                    "type" : "sum",
-                    "inputs" : {
-                        "type": "var:block",
-                        "value": ["name", "block-8"]
-                    },
-                    "x": null,
-                    "y": null,
-                    "children" : {},
-                    "next": ""
-                },
-                "block-8" : {
-                    "type" : "sum",
-                    "inputs" : {
-                        "type": "var:string",
-                        "value": ["message", "'test'"]
-                    },
-                    "x": null,
-                    "y": null,
-                    "children" : {},
-                    "next": ""
+                    {
+                        "type": "arg",
+                        "arg": "b",
+                        "annotation": null,
+                        "type_comment": null
+                    }
+                ],
+                "vararg": null,
+                "kwonlyargs": [],
+                "kw_defaults": [],
+                "kwarg": null,
+                "defaults": []
+            },
+            "body": [
+                {
+                    "type": "Return",
+                    "value": {
+                        "type": "BinOp",
+                        "left": {
+                            "type": "Name",
+                            "id": "a",
+                            "ctx": {
+                                "type": "Load"
+                            }
+                        },
+                        "op": {
+                            "type": "Add"
+                        },
+                        "right": {
+                            "type": "Name",
+                            "id": "b",
+                            "ctx": {
+                                "type": "Load"
+                            }
+                        }
+                    }
                 }
-                        
-            },
-            "next" : ""            
+            ],
+            "decorator_list": [],
+            "returns": null,
+            "type_comment": null,
+            "type_params": []
+        },
+        {
+            "type": "Expr",
+            "value": {
+                "type": "Call",
+                "func": {
+                    "type": "Name",
+                    "id": "print",
+                    "ctx": {
+                        "type": "Load"
+                    }
+                },
+                "args": [
+                    {
+                        "type": "Call",
+                        "func": {
+                            "type": "Name",
+                            "id": "add",
+                            "ctx": {
+                                "type": "Load"
+                            }
+                        },
+                        "args": [
+                            {
+                                "type": "Constant",
+                                "value": 3,
+                                "kind": null
+                            },
+                            {
+                                "type": "Constant",
+                                "value": 5,
+                                "kind": null
+                            }
+                        ],
+                        "keywords": []
+                    }
+                ],
+                "keywords": []
+            }
         }
-
-    },
-    "definitions" : {
-        "hello_world" : {
-            "type": "function",
-            "defblock": "block-5",
-            "required_vars": {"name" : "", "message" : "str"}
-        }
-    }
+    ],
+    "type_ignores": []
 }
