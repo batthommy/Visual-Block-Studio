@@ -234,6 +234,25 @@ def python_serializer():
     return json.dumps(ast.parse(request.get_json()), default=serialize_python, indent=4)
 
 def serialize_python(node):
+
+    if isinstance(node, bytes):
+        return {
+            "type": "__bytes__",
+            "value": list(node)
+        }
+
+    if isinstance(node, complex):
+        return {
+            "type": "__complex__",
+            "real": node.real,
+            "imag": node.imag
+        }
+
+    if node is Ellipsis:
+        return {
+            "type": "__ellipsis__"
+        }
+
     return {
         "type": type(node).__name__,
         **dict(ast.iter_fields(node))
@@ -241,6 +260,17 @@ def serialize_python(node):
 
 def deserialize_python(data):
     if isinstance(data, dict):
+
+
+        if data["type"] == "__bytes__":
+            return bytes(data["value"])
+
+        if data["type"] == "__complex__":
+            return complex(data["real"], data["imag"])
+
+        if data["type"] == "__ellipsis__":
+            return Ellipsis
+
         cls = getattr(ast, data.get("type"), None)
         if cls:
             fields = {}
